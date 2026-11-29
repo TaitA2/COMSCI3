@@ -206,3 +206,7 @@ showLines [[t]] = putStrLn (show t)
 
 showLines (th:tt) = do putStrLn ((replicate ((length tt) * 3) ' ') ++ (show th)); showLines tt
 showLines _ = return ()
+
+-- combine above helper functions to display the tree 
+display :: Show t => Ord t => Tree t -> IO()
+display t = showLines (levelTree t)
