@@ -178,7 +178,7 @@ searchTree t (Four a b c l m n r)
 -- helper
 combineLists :: Ord t => [[[t]]] -> [[[t]]] -> [[[t]]]
 
-combineLists [a] [b] = [a, b]
+combineLists [a] [b] = [a ++ b]
 combineLists [a] [] = [a]
 combineLists [] [b] = [b]
 combineLists (ah:at) (bh:bt) = ((ah ++ bh): (combineLists at bt))
@@ -208,7 +208,9 @@ showLines [[[]]] = return ()
 showLines [[t]] = putStrLn (show t)
 
 showLines (th:tt) = do putStrLn (show th); showLines tt
+showLines _ = return ()
 
+{-
                 [[7,11]]
                 /  |   \
            [[3,5] [9] [13]]
@@ -217,3 +219,5 @@ showLines (th:tt) = do putStrLn (show th); showLines tt
 
     [[6],[10]]
                             [14]
+
+-}
