@@ -175,7 +175,7 @@ searchTree t (Four a b c l m n r)
   | otherwise = searchTree t l -- search left tree since t is less than the data item
 
 
--- helper
+-- helper function to combine the lists of data items
 combineLists :: Ord t => [[[t]]] -> [[[t]]] -> [[[t]]]
 
 combineLists [a] [b] = [a ++ b]
@@ -199,25 +199,10 @@ levelTree (Three a b l m r) = ([[a, b]]: (combineLists (levelTree l) (combineLis
 levelTree (Four a b c l m n r) = ([[a, b, c]]: (combineLists (levelTree l) (combineLists (levelTree m) (combineLists (levelTree n) (levelTree r)))))
 
 
--- [[     [2]   ],
---  [ [1],   [3] ],
--- [[0], [],[], [4]]]
-
+-- print each level of the tree with decreasing amount of indentation
 showLines :: Show t => [[[t]]] -> IO()
 showLines [[[]]] = return ()
 showLines [[t]] = putStrLn (show t)
 
-showLines (th:tt) = do putStrLn (show th); showLines tt
+showLines (th:tt) = do putStrLn ((replicate ((length tt) * 3) ' ') ++ (show th)); showLines tt
 showLines _ = return ()
-
-{-
-                [[7,11]]
-                /  |   \
-           [[3,5] [9] [13]]
-           /  |   /    /
-     [[1,2]  [4] [8] [12]]
-
-    [[6],[10]]
-                            [14]
-
--}
