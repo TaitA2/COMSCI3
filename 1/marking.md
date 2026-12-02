@@ -28,7 +28,16 @@
 * Design exercises
   * 12.5/15%
   * 20%
+* 15% Individual Reflection
 
 # AI Search
 * 40% Project
 * 60% Final exam
+
+# Object Oriented
+* 25% Project
+* 75% Final exam
+
+# LLM
+* 50% Project
+* 50% Final exam
