@@ -50,7 +50,7 @@ shortest (x:xs) | (length x) < (length (head xs)) = shortest (x:(tail xs))
 
 ### Palindrome
 
-- `isPalindrome :: (Eq t) => [t] -> t
+- `isPalindrome :: (Eq t) => [t] -> Bool
 isPalindrome [] = True
 isPalindrome [x] = True
 isPalindrome (x:xs) = (x == (last xs)) && isPalindrome (init xs)`
@@ -77,8 +77,8 @@ sumNeg [] = 0
 sumNeg (x:xs) | x < 0 = x + (sumNeg xs)
               | otherwise = sumNeg xs`
 
-- `averages :: (Num t, Ord t) => Fractional t => [t] -> t`
-- `averages x = let pd = (countPos x) in let nd = (countNeg x) in if nd == 0 && np == 0 then 0
+- `averages :: (Fractional t, Ord t) => [t] -> t`
+- `averages x = let pd = (countPos x) in let nd = (countNeg x) in if nd == 0 && pd == 0 then 0
                                                         else if nd == 0 then ((sumPos x) / pd)
                                                         else if pd == 0 then 0 - ((sumNeg x) / nd)
                                                         else ((sumPos x) / (countPos x)) - ((sumNeg x) / (countNeg x))`
@@ -159,12 +159,12 @@ rmpSort x = traverseTree (makeTree x)`
   * M=(Q,Σ,δ,q0,​F)
     * Q is a finite set of states;
     * Σ is the input alphabet;
-    * δ:Q×Σ→P(Q) is the transition function;
+    * δ:Q×Σ→Q is the transition function;
     * q0∈Q is the start state;
     * F⊆Q is the set of accepting states.
 ### The Pumping Lemma
 * If the language L is regular, then there exists an integer p ≥ 1 such that every string w \in L with |w| ≥ p can be written as w = xyz, satisfying:
-  * |y| ≥ 0
+  * |y| ≥ 1
   * |xy| ≤ p
   * xyⁱz \in L for all i ≥ 0
 * Significance: The Pumping Lemma is used to prove that a language is not regular by assuming it is, applying the pumping lemma, and show it fails.
@@ -201,7 +201,7 @@ rmpSort x = traverseTree (makeTree x)`
 
 ## Big-O Notation
 
-- Big-O Notation is a method of describing the time-complexity of a program.
+- Big-O Notation is a method of describing the asymptotic upper bound of a program's running time.
   1. O(1) - constant time, always the same time to complete
   2. O(log n) - logarithmic time
   3. O(n) - time is determined by the length of input
@@ -210,9 +210,10 @@ rmpSort x = traverseTree (makeTree x)`
 
 ## NP-Completeness
 ### Definition
-* A problem L is NP-complete if L is in NP and any problem in NP can be reduced to L in polynomial time. Every NP problem can be solved in polynomial time if any NP-complete problem can.
+* A problem L is NP-complete if L is in NP and every  problem in NP can be reduced to L in polynomial time. Every NP problem can be solved in polynomial time if any NP-complete problem can.
 ### Cook-Levin Theorem
 * SAT is in NP: Given a boolean formula, determine if there is an assignment of truth values that makes the entire formula true.
+  * SAT is in NP because a proposed satisfying assignment can be checked in polynomial time
   * The time complexity is determined by the length of the formula, so it is linear and in NP.
 * Every NP problem reduces to SAT:
   * For any NP problem L and input x:
